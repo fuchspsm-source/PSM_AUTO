@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSM FINAL V15 ENTERPRISE</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #0054a6;
+  --light: #e8f0fe;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #cfd8dc;
+  margin: 0;
+  padding: 20px;
+}
+
+/* ================================================
+   CINEMATIC LOADING ANIMATION (ROCKET TO SATURN)
+   ================================================ */
+.stage-porthole {
+  position: relative;
+  width: 360px; height: 360px;
+  margin-bottom: 25px;
+  border-radius: 50%;
+  background: #0054a6;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 0 50px rgba(0,0,0,0.7);
+  overflow: hidden;
+  border: 8px solid rgba(255,255,255,0.08);
+  animation: bgSpaceTravel 6s ease-in-out forwards;
+}
+
+@keyframes bgSpaceTravel {
+  0%, 15%   { background-color: #0054a6; }
+  35%, 100% { background-color: #020914; }
+}
+
+.stars {
+  position: absolute;
+  top: -100%; left: 0; width: 100%; height: 200%;
+  background-image: 
+    radial-gradient(1.5px 1.5px at 30px 40px, #fff, transparent),
+    radial-gradient(2px 2px at 160px 90px, #ffea9f, transparent),
+    radial-gradient(1px 1px at 270px 150px, #fff, transparent),
+    radial-gradient(2px 2px at 60px 220px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 280px 290px, #dbeaff, transparent);
+  background-size: 300px 300px;
+  opacity: 0;
+  animation: starMover 6s linear forwards;
+}
+
+@keyframes starMover {
+  0%   { opacity: 0; transform: translateY(0); }
+  20%  { opacity: 1; transform: translateY(0); }
+  45%  { transform: translateY(450px); }
+  75%  { opacity: 1; transform: translateY(650px); }
+  100% { opacity: 0.4; transform: translateY(700px); }
+}
+
+.saturn-container {
+  position: absolute;
+  bottom: -250px; left: 50%;
+  transform: translateX(-50%);
+  width: 340px; height: 180px;
+  z-index: 3;
+  animation: saturnRise 6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes saturnRise {
+  0%, 65%  { bottom: -250px; opacity: 0; }
+  70%      { opacity: 1; }
+  100%     { bottom: 25px; opacity: 1; }
+}
+
+.saturn-body {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 130px; height: 130px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: linear-gradient(155deg, #fcedb3 0%, #d6af5e 35%, #9c7635 75%, #473311 100%);
+  box-shadow: inset -15px -15px 25px rgba(0,0,0,0.65),
+              0 0 25px rgba(214,175,94,0.2);
+  z-index: 2;
+}
+
+.saturn-ring-back {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 320px; height: 90px;
+  transform: translate(-50%, -50%) rotate(-16deg);
+  border-radius: 50%;
+  border: 22px solid rgba(228, 204, 149, 0.85);
+  border-top-color: rgba(190, 160, 105, 0.5);
+  border-bottom-color: rgba(245, 226, 180, 0.95);
+  box-shadow: 0 0 15px rgba(228,204,149,0.3), inset 0 0 15px rgba(228,204,149,0.3);
+  z-index: 1;
+}
+
+.saturn-ring-front {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 320px; height: 90px;
+  transform: translate(-50%, -50%) rotate(-16deg);
+  border-radius: 50%;
+  border: 22px solid rgba(228, 204, 149, 0.85);
+  border-top-color: rgba(190, 160, 105, 0.5);
+  border-bottom-color: rgba(245, 226, 180, 0.95);
+  box-shadow: 0 0 15px rgba(228,204,149,0.3), inset 0 0 15px rgba(228,204,149,0.3);
+  z-index: 3;
+  clip-path: polygon(0% 48%, 100% 48%, 100% 100%, 0% 100%);
+}
+
+.rocket-container {
+  position: absolute;
+  bottom: 20px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex; flex-direction: column; align-items: center;
+  animation: rocketJourney 6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes rocketJourney {
+  0%   { bottom: 20px; transform: translateX(-50%) scale(1); }
+  18%  { bottom: 120px; transform: translateX(-50%) scale(0.9); }
+  22%  { transform: translateX(-51%) scale(0.9); }
+  26%  { transform: translateX(-49%) scale(0.9); }
+  70%  { bottom: 130px; transform: translateX(-50%) scale(0.9); }
+  100% { bottom: 165px; transform: translateX(-50%) scale(0.75); }
+}
+
+.rocket-svg { 
+  width: 80px; height: 140px; 
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.6)); 
+}
+
+.flame {
+  width: 18px; height: 0px;
+  background: linear-gradient(180deg, #fff 0%, #ffea00 15%, #ff5500 75%, transparent 100%);
+  border-radius: 50%; margin-top: -4px;
+  animation: flameBehavior 6s forwards;
+}
+
+@keyframes flameBehavior {
+  0%, 5%   { height: 0; opacity: 0; }
+  12%      { height: 65px; opacity: 1; filter: drop-shadow(0 0 15px #ff5500); }
+  25%, 75% { height: 35px; opacity: 0.8; filter: drop-shadow(0 0 8px #ff5500); }
+  85%      { height: 20px; opacity: 0.5; }
+  100%     { height: 8px; opacity: 0.3; }
+}
+
+.earth-smoke {
+  position: absolute; bottom: 0; width: 100%; height: 100px;
+  background: radial-gradient(circle, rgba(255,255,255,0.85) 0%, transparent 65%);
+  filter: blur(10px);
+  animation: earthSmokeFade 3s forwards;
+}
+
+@keyframes earthSmokeFade {
+  0%   { transform: scale(0.5); opacity: 0; }
+  15%  { transform: scale(1.6); opacity: 1; }
+  100% { transform: scale(3.5) translateY(80px); opacity: 0; }
+}
+
+.loading-status { font-size: 13px; opacity: 0.8; margin-top: 6px; margin-bottom: 20px; }
+.progress-box { width: 280px; height: 6px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
+.progress-fill {
+  height: 100%; width: 0;
+  background: linear-gradient(90deg, #ffea9f, #ffffff);
+  box-shadow: 0 0 10px rgba(255, 234, 159, 0.8);
+  animation: fillBar 6s linear forwards;
+}
+@keyframes fillBar { to { width: 100%; } }
+
+/* =====================================================
+   CORE FORM & EXPORT STYLES
+   ===================================================== */
+.hidden { display: none !important; }
+.readonly-bg { background: #f3f3f3 !important; font-weight: bold; }
+
+#gatekeeper {
+  max-width: 500px; margin: 50px auto; background: #fff;
+  padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+#gatekeeper h2 { margin-top: 0; color: var(--blue); }
+
+button {
+  padding: 12px 20px; border: none; border-radius: 5px;
+  cursor: pointer; font-weight: bold; color: #fff;
+}
+.btn-blue { background: #0054a6; }
+.btn-green { background: #27ae60; }
+.btn-red { background: #e74c3c; }
+.btn-container { text-align: center; margin-bottom: 20px; }
+
+.page-a4 {
+  width: 297mm; min-height: 200mm; background: #fff;
+  padding: 15px 25px; margin: auto; box-sizing: border-box;
+  border-top: 8px solid var(--blue); box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin-bottom: 25px;
+}
+
+.header-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+label { font-size: 10px; font-weight: 700; }
+input, textarea, select {
+  width: 100%; padding: 5px; box-sizing: border-box;
+  border: 1px solid #ccc; font-family: 'Inter', sans-serif; font-size: 11px;
+}
+
+.table-responsive { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; table-layout: fixed; font-size: 10px; }
+th { background: var(--blue); color: #fff; padding: 8px 2px; font-size: 9px; }
+td { border: 1px solid #ccc; padding: 4px 2px; text-align: center; }
+td input { border: none; width: 100%; text-align: center; background: transparent; font-size: 10px; }
+td input:focus { outline: none; background: #eef; }
+
+.signature-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 20px; }
+.sig-box {
+  border: 1px solid #ccc; padding: 10px; text-align: center;
+  min-height: 80px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.sig-title { display: block; font-size: 10px; font-weight: bold; }
+
+.mode-badge { display: inline-block; padding: 8px 15px; border-radius: 20px; color: #fff; font-size: 12px; font-weight: bold; }
+.mode-new { background: #27ae60; }
+.mode-existing { background: #2980b9; }
+
+.pa-header-table { width: 50%; border: none; margin-bottom: 15px; font-size: 12px; }
+.pa-header-table td { border: none; text-align: left; padding: 4px; font-weight: 600; }
+.pa-header-input { border: none !important; border-bottom: 1px solid #555 !important; border-radius: 0 !important; font-weight: bold; }
+
+/* =====================================================
+   EXPORT MODE - SCREENSHOT CLEAN & RAPI
+   ===================================================== */
+.export-mode { background: #fff !important; padding: 0 !important; }
+
+/* === PAGE WRAPPER === */
+.export-mode .page-a4 {
+  width: 1300px !important;
+  min-width: 1300px !important;
+  padding: 20px 30px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+/* === TABLE BASE === */
+.export-mode table {
+  table-layout: fixed !important;
+  width: 100% !important;
+  border-collapse: collapse !important;
+}
+
+.export-mode table th,
+.export-mode table td {
+  height: auto !important;
+  line-height: 1.4 !important;
+  padding: 5px 4px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  color: #000 !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+  border: 1px solid #ccc !important;
+}
+
+.export-mode table td:has(input),
+.export-mode table td:has(select) {
+  padding: 0 !important;
+  vertical-align: middle !important;
+}
+
+.export-mode table th {
+  background: #0054a6 !important;
+  color: #fff !important;
+  font-size: 9px !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+  line-height: 1.2 !important;
+  padding: 5px 3px !important;
+}
+
+.export-mode table td input,
+.export-mode table td select {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  color: #000 !important;
+  line-height: inherit !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  vertical-align: middle !important;
+}
+
+/* === PSM TABLE (Page 1) === */
+.export-mode #psmTable { font-size: 10px !important; }
+.export-mode #psmTable th:nth-child(1), .export-mode #psmTable td:nth-child(1) { width: 30px !important; }
+.export-mode #psmTable th:nth-child(2), .export-mode #psmTable td:nth-child(2) { width: 90px !important; }
+.export-mode #psmTable th:nth-child(3), .export-mode #psmTable td:nth-child(3) {
+  width: 180px !important; text-align: left !important; white-space: normal !important; word-break: break-word !important; padding-left: 5px !important;
+}
+.export-mode #psmTable th:nth-child(4), .export-mode #psmTable td:nth-child(4) { width: 55px !important; }
+.export-mode #psmTable th:nth-child(5), .export-mode #psmTable td:nth-child(5) { width: 95px !important; }
+.export-mode #psmTable th:nth-child(6), .export-mode #psmTable td:nth-child(6) { width: 95px !important; }
+.export-mode #psmTable th:nth-child(7), .export-mode #psmTable td:nth-child(7) { width: 95px !important; }
+.export-mode #psmTable th:nth-child(8), .export-mode #psmTable td:nth-child(8) { width: 42px !important; }
+.export-mode #psmTable th:nth-child(9), .export-mode #psmTable td:nth-child(9) { width: 45px !important; }
+.export-mode #psmTable th:nth-child(10), .export-mode #psmTable td:nth-child(10) { width: 110px !important; }
+.export-mode #psmTable th:nth-child(11), .export-mode #psmTable td:nth-child(11) { width: 110px !important; }
+.export-mode #psmTable th:nth-child(12), .export-mode #psmTable td:nth-child(12) { width: 58px !important; }
+.export-mode #psmTable th:nth-child(13), .export-mode #psmTable td:nth-child(13) { width: 85px !important; }
+.export-mode #psmTable th:nth-child(14), .export-mode #psmTable td:nth-child(14) { width: 95px !important; }
+
+/* === PA TABLE (Page 2) === */
+.export-mode #paTable { font-size: 10px !important; }
+.export-mode #paTable th:nth-child(1), .export-mode #paTable td:nth-child(1) { width: 30px !important; }
+.export-mode #paTable th:nth-child(2), .export-mode #paTable td:nth-child(2) {
+  width: 180px !important; text-align: left !important; white-space: normal !important; word-break: break-word !important; padding-left: 5px !important;
+}
+.export-mode #paTable th:nth-child(3), .export-mode #paTable td:nth-child(3) { width: 40px !important; }
+.export-mode #paTable th:nth-child(4), .export-mode #paTable td:nth-child(4) { width: 100px !important; }
+.export-mode #paTable th:nth-child(5), .export-mode #paTable td:nth-child(5) { width: 100px !important; }
+.export-mode #paTable th:nth-child(6), .export-mode #paTable td:nth-child(6) { width: 100px !important; }
+.export-mode #paTable th:nth-child(7), .export-mode #paTable td:nth-child(7) { width: 80px !important; }
+.export-mode #paTable th:nth-child(8), .export-mode #paTable td:nth-child(8) { width: 58px !important; }
+.export-mode #paTable th:nth-child(9), .export-mode #paTable td:nth-child(9) { width: 95px !important; }
+.export-mode #paTable th:nth-child(10), .export-mode #paTable td:nth-child(10) { width: 80px !important; }
+.export-mode #paTable th:nth-child(11), .export-mode #paTable td:nth-child(11) { width: 58px !important; }
+.export-mode #paTable th:nth-child(12), .export-mode #paTable td:nth-child(12) { width: 90px !important; }
+.export-mode #paTable th:nth-child(13), .export-mode #paTable td:nth-child(13) { width: 100px !important; }
+.export-mode #paTable th:nth-child(14), .export-mode #paTable td:nth-child(14) { width: 65px !important; }
+
+.export-mode .header-grid input, .export-mode .header-grid select {
+  font-family: 'Inter', sans-serif !important; font-size: 13px !important; font-weight: 700 !important; color: #000 !important;
+  height: 30px !important; line-height: 1.5 !important; padding: 4px 8px !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
+}
+.export-mode .header-grid label { font-size: 11px !important; }
+
+#clonePage1 table td, #clonePage2 table td, .clone-page table td {
+  border: 1px solid #ccc; padding: 5px 4px; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 700; color: #000; text-align: center; vertical-align: middle; white-space: nowrap; overflow: hidden;
+}
+</style>
+</head>
+<body>
+
+<div id="loadingScreen" style="position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg, #001224 0%, #003666 100%);display:flex;justify-content:center;align-items:center;z-index:99999;flex-direction:column;color:white;">
+  
+  <div class="stage-porthole">
+    <div class="stars"></div>
+    <div class="earth-smoke"></div>
+    <div class="saturn-container">
+      <div class="saturn-ring-back"></div>
+      <div class="saturn-body"></div>
+      <div class="saturn-ring-front"></div>
+    </div>
+    <div class="rocket-container">
+      <svg class="rocket-svg" viewBox="0 0 120 180" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 35,110 L 10,160 L 35,150 Z" fill="#d32f2f" />
+        <path d="M 85,110 L 110,160 L 85,150 Z" fill="#d32f2f" />
+        <path d="M 60,10 C 35,50 35,120 35,155 L 85,155 C 85,120 85,50 60,10 Z" fill="#ffffff" />
+        <path d="M 60,10 C 50,25 40,45 40,55 L 80,55 C 80,45 70,25 60,10 Z" fill="#d32f2f" />
+        <rect x="38" y="60" width="44" height="2.5" fill="#d32f2f" />
+        <text x="60" y="112" text-anchor="middle" dominant-baseline="middle" 
+              font-family="Inter, Arial, sans-serif" font-weight="900" font-size="15" 
+              fill="#003d7a" letter-spacing="4" transform="rotate(90, 60, 112)">FUCHS</text>
+      </svg>
+      <div class="flame"></div>
+    </div>
+  </div>
+
+  <h2 style="margin:0;font-size:24px;font-weight:900;letter-spacing:1px;">MEMUAT DATA SISTEM...</h2>
+  <p class="loading-status" id="statusText">Mempersiapkan sistem pendorong...</p>
+  <div class="progress-box">
+    <div class="progress-fill"></div>
+  </div>
+
+  <div id="fallbackArea" style="margin-top:25px; display:none; text-align:center;">
+    <p style="color:#ff8a80; font-size:12px; margin-bottom:8px;">⚠️ Penarikan data dari server lambat.</p>
+    <button class="btn-green" onclick="forceOpenForm()" style="font-size:12px; padding:8px 15px;">🚀 Buka Paksa Form</button>
+  </div>
+</div>
+
+<div id="gatekeeper">
+  <h2>PSM ENTERPRISE GATE</h2>
+  <label>Pilih Nama Sales</label>
+  <input id="gateSales" list="dlSales" placeholder="-- ketik/pilih sales --">
+  <div style="display:flex;gap:10px;margin-top:25px;">
+    <button class="btn-green" style="flex:1;" onclick="startNewCustomer()">NEW CUSTOMER</button>
+    <button class="btn-blue" style="flex:1;" onclick="startExistingCustomer()">EXISTING CUSTOMER</button>
+  </div>
+</div>
+
+<div id="mainForm" class="hidden">
+  <div class="btn-container">
+    <button class="btn-red" onclick="exportPDFLocal()">📄 Download PDF Lokal</button>
+    <button class="btn-blue" id="btnSubmit" onclick="submitAndSend()">📧 Save + Kirim Gambar ke Atasan</button>
+  </div>
+
+  <div id="document-area">
+    <div class="page-a4" id="page-1">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;">
+        <div style="width:100px;"></div>
+        <div style="text-align:center;">
+          <h2 style="margin:0;color:var(--blue);">FUCHS LUBRICANTS INDONESIA</h2>
+          <p style="margin:0;font-size:12px;font-weight:bold;">Price Support Memo (INDUSTRY DIVISION)</p>
+        </div>
+        <div><span id="modeBadge" class="mode-badge">MODE</span></div>
+      </div>
+
+      <div class="header-grid">
+        <div>
+          <label>Customer Name</label>
+          <input id="customerName" list="dlCustomers" onchange="updateCustomer()" oninput="updateCustomer()">
+          <datalist id="dlCustomers"></datalist>
+
+          <label style="margin-top:8px;display:block;">Customer Code</label>
+          <input id="customerCode" class="readonly-bg" readonly>
+
+          <label style="margin-top:8px;display:block;">Nama Sales</label>
+          <input id="namaSales" class="readonly-bg" readonly>
+
+          <label style="margin-top:8px;display:block;">Email Approval</label>
+          <input id="emailApproval" class="readonly-bg" readonly>
+        </div>
+
+        <div>
+          <label>No PSM</label>
+          <input id="noPsm" class="readonly-bg" readonly>
+
+          <label style="margin-top:8px;display:block;">Price Validation</label>
+          <input id="priceValidation" class="readonly-bg" readonly>
+
+          <label style="margin-top:8px;display:block;">Alasan</label>
+          <select id="alasan"><option value="">-- pilih alasan --</option></select>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table id="psmTable">
+          <thead>
+            <tr>
+              <th style="width:25px;">No</th>
+              <th style="width:75px;">Kode</th>
+              <th style="width:150px;">Product</th>
+              <th style="width:55px;">SKU</th>
+              <th>Price List</th>
+              <th>Cost</th>
+              <th>Nett Price</th>
+              <th style="width:40px;">Disc</th>
+              <th style="width:45px;">Qty</th>
+              <th>Total Sales</th>
+              <th>Total Cost</th>
+              <th style="width:45px;">NC</th>
+              <th style="width:80px;">Cost Ref</th> <th>Avg Price</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot>
+            <tr style="background:#eee;font-weight:bold;">
+              <td colspan="10" style="text-align:right;padding-right:5px;">GRAND TOTAL</td>
+              <td id="grandTotalSales">0</td>
+              <td id="grandTotalCost">0</td>
+              <td id="grandAverageNC">0%</td>
+              <td colspan="2"></td> 
+            </tr>
+            <tr style="background:#fffde7;font-weight:bold;">
+              <td colspan="10" style="text-align:right;padding-right:5px;color:#e67e22;">ACCRUAL BUDGET (3%)</td>
+              <td id="accrualValue" style="color:#e67e22;"></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td style="text-align:center;">
+                <input type="checkbox" id="accrualCheckbox" onchange="updateTotal()" style="width:16px;height:16px;cursor:pointer;">
+              </td>
+            </tr>
+            <tr style="background:#e8f0fe;font-weight:bold;color:#0054a6;">
+              <td colspan="10" style="text-align:right;padding-right:5px;">GRAND TOTAL - ACCRUAL</td>
+              <td id="grandTotalSalesAccrual">0</td>
+              <td id="grandTotalCostAccrual">0</td>
+              <td id="grandAverageNCAccrual">0%</td>
+              <td colspan="2"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="signature-grid">
+        <div class="sig-box"><span class="sig-title">Proposed by</span><div class="sig-sign-area"></div></div>
+        <div class="sig-box"><span class="sig-title">Manager N+1</span><div class="sig-sign-area"></div></div>
+        <div class="sig-box"><span class="sig-title">Division Manager</span><div class="sig-sign-area"></div></div>
+        <div class="sig-box"><span class="sig-title">Sales Director</span><div class="sig-sign-area"></div></div>
+        <div class="sig-box"><span class="sig-title">Managing Director</span><div class="sig-sign-area"></div></div>
+      </div>
+    </div>
+
+    <div class="page-a4" id="page-2">
+      <h3 style="text-align:center;color:var(--blue);margin-top:0;">PRICING ANALYSIS</h3>
+      <table class="pa-header-table">
+        <tr><td style="width:100px;">Distributor</td><td>: <span id="paDistributor"></span></td></tr>
+        <tr><td>Customer</td><td>: <input id="paCustomer" class="pa-header-input"></td></tr>
+        <tr><td>Location</td><td>: <input id="paLocation" class="pa-header-input"></td></tr>
+      </table>
+
+      <div class="table-responsive">
+        <table id="paTable">
+          <thead>
+            <tr>
+              <th>No</th><th>Product</th><th>Vol</th><th>List</th><th>Special</th><th>End User</th>
+              <th>Fuchs Margin</th><th>NC</th><th>After Sales</th><th>Dist Margin</th><th>Dist NC</th>
+              <th>Competitor</th><th>Comp Price</th><th>Compare</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<datalist id="dlProducts"></datalist>
+<datalist id="dlSales"></datalist>
+
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const MODE = urlParams.get("mode") || "INPUT";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxK1mABPcgj5ljfRE4sgUgOa_4mJ4IcKgEL5WMAGu_2UfMmvJvtl8MpF0o124xmiiN3/exec";
+
+let APP_CONFIG_MASTER = {};
+let masterProducts = [];
+let masterCustomers = [];
+let masterSalesmen = [];
+let masterHistorical = [];
+let masterReasons = [];
+let currentMode = "";
+let paInputState = {};
+let isSubmitting = false;
+
+// Sekuens narasi pemuatan roket
+setTimeout(() => { let st = document.getElementById('statusText'); if(st) st.innerText = "Lepas landas! Meninggalkan atmosfer Bumi..."; }, 1000);
+setTimeout(() => { let st = document.getElementById('statusText'); if(st) st.innerText = "Mengaktifkan warp drive menuju Saturnus..."; }, 2500);
+setTimeout(() => { let st = document.getElementById('statusText'); if(st) st.innerText = "Mendekati sistem cincin Saturnus..."; }, 4500);
+setTimeout(() => { let st = document.getElementById('statusText'); if(st) st.innerText = "Berhasil mengorbit! Sinkronisasi master data..."; }, 5800);
+
+function handleInitialDataSuccess(data) {
+  try {
+    if (!data || typeof data !== "object") {
+      throw new Error("Backend mengembalikan data kosong / bukan object.");
+    }
+    APP_CONFIG_MASTER = data;
+    masterProducts    = data.products    || [];
+    masterCustomers   = data.customers   || [];
+    masterSalesmen    = data.salesmen    || [];
+    masterReasons     = data.reasons     || [];
+    masterHistorical  = data.historical  || [];
+
+    console.log("[INIT] Data master diterima:",
+      "products=" + masterProducts.length,
+      "customers=" + masterCustomers.length,
+      "salesmen=" + masterSalesmen.length,
+      "reasons=" + masterReasons.length);
+
+    populateMasters();
+    generateRows(15);
+    document.getElementById("noPsm").value = data.nextPsmId || "";
+    document.getElementById("loadingScreen").style.display = "none";
+  } catch (err) {
+    handleInitialDataFailure(err);
+  }
+}
+
+function handleInitialDataFailure(err) {
+  console.error("[INIT] Gagal memuat data master:", err);
+  const fb = document.getElementById("fallbackArea");
+  if (fb) {
+    fb.style.display = "block";
+    let msg = (err && err.message) ? err.message : String(err);
+    let pTag = fb.querySelector("p");
+    if (pTag) pTag.innerHTML = "⚠️ Gagal memuat data master.<br><span style='font-size:11px;font-weight:normal;'>" + msg + "</span>";
+  }
+}
+
+window.onload = function() {
+  const fallbackTimer = setTimeout(() => {
+    let fb = document.getElementById("fallbackArea");
+    if (fb) fb.style.display = "block";
+  }, 5000);
+
+  if (typeof google !== 'undefined' && google.script) {
+    console.log("[INIT] Memuat via google.script.run.getInitialData()");
+    google.script.run
+      .withSuccessHandler(data => {
+        clearTimeout(fallbackTimer);
+        handleInitialDataSuccess(data);
+      })
+      .getInitialData();
+  } else {
+    console.log("[INIT] Memuat via fetch ke SCRIPT_URL");
+    const fetchUrl = SCRIPT_URL.includes("?") ? (SCRIPT_URL + "&action=getMaster") : (SCRIPT_URL + "?action=getMaster");
+    fetch(fetchUrl).then(r => r.json()).then(data => {
+      clearTimeout(fallbackTimer);
+      handleInitialDataSuccess(data);
+    }).catch(e => {
+      console.error(e);
+      let fb = document.getElementById("fallbackArea");
+      if (fb) fb.style.display = "block";
+    });
+  }
+};
+
+function forceOpenForm() {
+  document.getElementById("loadingScreen").style.display = "none";
+  generateRows(15);
+}
+
+function populateMasters() {
+  let dlSales = document.getElementById("dlSales");
+  masterSalesmen.forEach(s => { let o = document.createElement("option"); o.value = s.name; dlSales.appendChild(o); });
+  let dlCust = document.getElementById("dlCustomers");
+  masterCustomers.forEach(c => { let o = document.createElement("option"); o.value = c.name; dlCust.appendChild(o); });
+  let dlProd = document.getElementById("dlProducts");
+  dlProd.innerHTML = "";
+  masterProducts.forEach(p => { 
+    if (p.name) {
+      let o = document.createElement("option"); 
+      o.value = p.name;
+      dlProd.appendChild(o); 
+    }
+  });
+  let alasan = document.getElementById("alasan");
+  masterReasons.forEach(r => { let o = document.createElement("option"); o.value = r; o.text = r; alasan.add(o); });
+}
+
+function startNewCustomer() {
+  let sales = document.getElementById("gateSales").value;
+  if (!sales) { alert("Pilih sales terlebih dahulu"); return; }
+  currentMode = "NEW"; initSales(sales);
+  document.getElementById("gatekeeper").classList.add("hidden");
+  document.getElementById("mainForm").classList.remove("hidden");
+  
+  let custNameInput = document.getElementById("customerName");
+  custNameInput.value = ""; custNameInput.removeAttribute("list");
+  document.getElementById("customerCode").value = APP_CONFIG_MASTER.nextCustId || "NEWCUST-001";
+  
+  document.getElementById("modeBadge").innerText = "🟢 NEW CUSTOMER";
+  document.getElementById("modeBadge").className = "mode-badge mode-new";
+  setValidationDate();
+}
+
+function startExistingCustomer() {
+  let sales = document.getElementById("gateSales").value;
+  if (!sales) { alert("Pilih sales terlebih dahulu"); return; }
+  currentMode = "EXISTING"; initSales(sales);
+  document.getElementById("gatekeeper").classList.add("hidden");
+  document.getElementById("mainForm").classList.remove("hidden");
+  document.getElementById("customerName").setAttribute("list","dlCustomers");
+  document.getElementById("modeBadge").innerText = "🔵 EXISTING CUSTOMER";
+  document.getElementById("modeBadge").className = "mode-badge mode-existing";
+  setValidationDate();
+}
+
+function initSales(name) {
+  let found = masterSalesmen.find(s => String(s.name).toLowerCase() === String(name).toLowerCase());
+  document.getElementById("namaSales").value = name;
+  document.getElementById("emailApproval").value = found ? found.email : "";
+  document.querySelector(".sig-sign-area").innerHTML = `<div style="font-size:10px;color:#0054a6;font-weight:bold;margin-top:15px;">SUBMITTED by<br>${name}</div>`;
+}
+
+function setValidationDate() {
+  const d = new Date();
+  const lastDay = new Date(d.getFullYear(), d.getMonth()+1, 0);
+  let dd = String(lastDay.getDate()).padStart(2,'0');
+  let mm = String(lastDay.getMonth()+1).padStart(2,'0');
+  document.getElementById("priceValidation").value = `${dd}/${mm}/${d.getFullYear()}`;
+}
+
+function updateCustomer() {
+  if (currentMode === "NEW") return;
+  let val = document.getElementById("customerName").value;
+  let found = masterCustomers.find(c => String(c.name).toLowerCase() === String(val).toLowerCase());
+  if (found) {
+    document.getElementById("customerCode").value = found.code;
+    document.getElementById("paDistributor").innerText = found.name;
+    document.querySelectorAll("#psmTable tbody tr").forEach(r => calculateAvgPrice(r));
+  } else { document.getElementById("customerCode").value = "-"; }
+}
+
+function generateRows(n) {
+  let tb = document.querySelector("#psmTable tbody"); tb.innerHTML = "";
+  for (let i = 1; i <= n; i++) {
+    let r = tb.insertRow();
+    r.innerHTML = `
+      <td>${i}</td>
+      <td><input class="code readonly-bg" readonly></td>
+      <td><input class="prod-input" list="dlProducts" onchange="updateProduct(this)" oninput="updateProduct(this)"></td>
+      <td><input class="sku readonly-bg" readonly></td>
+      <td><input class="dbp readonly-bg" readonly></td>
+      <td><input class="cost readonly-bg" readonly></td>
+      <td><input class="padjust" oninput="formatInput(this);calc(this)"></td>
+      <td class="disc">0%</td>
+      <td><input class="qty" type="number" oninput="calc(this)"></td>
+      <td class="ts">0</td>
+      <td class="tc">0</td>
+      <td class="nc">0%</td>
+      <td><input class="costref" style="background:#fff8e1;"></td> <td><input class="avgprice readonly-bg" readonly></td>
+    `;
+  }
+}
+
+function updateProduct(el) {
+  let row = el.closest("tr");
+  let typed = el.value.trim().toLowerCase();
+  let p = masterProducts.find(x => String(x.name).toLowerCase() === typed);
+
+  if (p) {
+    row.querySelector(".code").value = p.code;
+    row.querySelector(".sku").value = p.sku || "-";
+    row.querySelector(".dbp").value = toIDR(p.dbp);
+    row.querySelector(".cost").value = toIDR(p.cost);
+    
+    let crInput = row.querySelector(".costref");
+    if (crInput) {
+      crInput.value = p.costRef || ""; 
+    }
+
+    if (!row.querySelector(".qty").value) row.querySelector(".qty").value = 1;
+    calculateAvgPrice(row); 
+    calc(el);
+  } else { 
+    row.querySelector(".code").value = ""; 
+    let crInput = row.querySelector(".costref");
+    if (crInput) crInput.value = "";
+  }
+}
+
+function calculateAvgPrice(row) {
+  let custCode = document.getElementById("customerCode").value;
+  let prodCode = row.querySelector(".code").value;
+  if (!custCode || !prodCode || custCode === "-") return;
+  let key = String(custCode).trim().toUpperCase() + String(prodCode).trim().toUpperCase();
+  let sumRev = 0, sumQty = 0;
+  masterHistorical.forEach(h => {
+    if (String(h.key).replace(/\s/g,'').toUpperCase() === key) { sumQty += parseFloat(h.qty)||0; sumRev += parseFloat(h.revenue)||0; }
+  });
+  row.querySelector(".avgprice").value = sumQty > 0 ? toIDR(sumRev/sumQty) : "-";
+}
+
+function formatInput(el) {
+  let val = el.value.replace(/\D/g,'');
+  el.value = val.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+}
+
+function toIDR(num) { return Math.round(num).toLocaleString('id-ID'); }
+function fromIDR(str) { return parseFloat(str.toString().replace(/\./g,'')) || 0; }
+
+function calc(el) {
+  let row = el.closest("tr");
+  let dbp = fromIDR(row.querySelector(".dbp").value);
+  let price = fromIDR(row.querySelector(".padjust").value);
+  let cost = fromIDR(row.querySelector(".cost").value);
+  let qty = +row.querySelector(".qty").value || 0;
+
+  let disc = dbp > 0 ? ((dbp-price)/dbp)*100 : 0;
+  row.querySelector(".disc").innerText = Math.round(disc)+"%";
+  let ts = price*qty, tc = cost*qty;
+  let nc = ts ? ((ts-tc)/ts*100) : 0;
+
+  row.querySelector(".ts").innerText = toIDR(ts); row.querySelector(".tc").innerText = toIDR(tc);
+  row.querySelector(".nc").innerText = nc.toFixed(2)+"%";
+  updateTotal();
+}
+
+function updateTotal() {
+  let gs = 0, gc = 0;
+  document.querySelectorAll(".ts").forEach(e => gs += fromIDR(e.innerText));
+  document.querySelectorAll(".tc").forEach(e => gc += fromIDR(e.innerText));
+  document.getElementById("grandTotalSales").innerText = toIDR(gs);
+  document.getElementById("grandTotalCost").innerText = toIDR(gc);
+  let nc = gs ? ((gs-gc)/gs*100) : 0;
+  document.getElementById("grandAverageNC").innerText = nc.toFixed(2)+"%";
+
+  // Accrual rows
+  const accrualChecked = document.getElementById("accrualCheckbox").checked;
+  const accrual = gs * 0.03;
+  document.getElementById("accrualValue").innerText = accrualChecked ? toIDR(accrual) : "";
+
+  const adjSales = accrualChecked ? gs - accrual : gs;
+  const adjNC = adjSales ? ((adjSales - gc) / adjSales * 100) : 0;
+  document.getElementById("grandTotalSalesAccrual").innerText = toIDR(adjSales);
+  document.getElementById("grandTotalCostAccrual").innerText = toIDR(gc);
+  document.getElementById("grandAverageNCAccrual").innerText = adjNC.toFixed(2)+"%";
+
+  generatePage2();
+}
+
+function savePAState() {
+  document.querySelectorAll("#paTable tbody tr").forEach(row => {
+    let p = row.children[1].innerText;
+    paInputState[p] = {
+      eu: row.querySelector(".pa-eu").value, afs: row.querySelector(".pa-afs").value,
+      comp: row.querySelector(".pa-comp").value, compPrice: row.querySelector(".pa-compprice").value
+    };
+  });
+}
+
+function generatePage2() {
+  savePAState();
+  let tbody = document.querySelector("#paTable tbody"); tbody.innerHTML = ""; let no = 1;
+  document.querySelectorAll("#psmTable tbody tr").forEach(row => {
+    let code = row.querySelector(".code").value; let qty = +row.querySelector(".qty").value || 0;
+    if (code && qty > 0) {
+      let prod = row.querySelector(".prod-input").value; let list = row.querySelector(".dbp").value;
+      let spec = row.querySelector(".padjust").value; let specNum = fromIDR(spec);
+      let cost = fromIDR(row.querySelector(".cost").value);
+      let fm = specNum-cost; let nc = specNum ? (fm/specNum)*100 : 0;
+      let st = paInputState[prod] || { eu:"", afs:"", comp:"", compPrice:"" };
+      let tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${no++}</td><td style="text-align:left;">${prod}</td><td>${qty}</td><td>${list}</td><td>${spec}</td>
+        <td><input class="pa-eu" value="${st.eu}" oninput="formatInput(this);calcPA(this)"></td><td class="pa-fm">${toIDR(fm)}</td>
+        <td class="pa-nc">${nc.toFixed(2)}%</td><td><input class="pa-afs" value="${st.afs}" oninput="formatInput(this);calcPA(this)"></td>
+        <td class="pa-dm">0</td><td class="pa-dnc">0%</td><td><input class="pa-comp" value="${st.comp}" oninput="savePAState()"></td>
+        <td><input class="pa-compprice" value="${st.compPrice}" oninput="formatInput(this);calcPA(this)"></td><td class="pa-cmp">0%</td>
+      `;
+      tbody.appendChild(tr);
+    }
+  });
+  document.querySelectorAll(".pa-eu").forEach(el => calcPA(el));
+}
+
+function calcPA(el) {
+  let row = el.closest("tr");
+  let spec = fromIDR(row.children[4].innerText); let eu = fromIDR(row.querySelector(".pa-eu").value);
+  let afs = fromIDR(row.querySelector(".pa-afs").value); let comp = fromIDR(row.querySelector(".pa-compprice").value);
+  let dm = eu-afs-spec; row.querySelector(".pa-dm").innerText = toIDR(dm);
+  let dnc = eu ? (dm/eu)*100 : 0; row.querySelector(".pa-dnc").innerText = dnc.toFixed(2)+"%";
+  let cmpVal = eu > 0 && comp > 0 ? ((comp-eu)/eu)*100 : 0;
+  let cmpEl = row.querySelector(".pa-cmp"); cmpEl.innerText = cmpVal.toFixed(2)+"%";
+  cmpEl.style.color = cmpVal < 0 ? "red" : (cmpVal > 0 ? "blue" : "black");
+  savePAState();
+}
+
+function buildClonePage1() {
+  const d = document;
+  const customerName = d.getElementById("customerName").value;
+  const customerCode = d.getElementById("customerCode").value;
+  const namaSales    = d.getElementById("namaSales").value;
+  const emailApproval= d.getElementById("emailApproval").value;
+  const noPsm        = d.getElementById("noPsm").value;
+  const priceVal     = d.getElementById("priceValidation").value;
+  const alasan       = d.getElementById("alasan").value;
+  const modeBadge    = d.getElementById("modeBadge").innerText;
+  const modeCls      = d.getElementById("modeBadge").className;
+
+  let rowsHtml = "";
+  d.querySelectorAll("#psmTable tbody tr").forEach((tr, i) => {
+    const code   = tr.querySelector(".code").value;
+    const prod   = tr.querySelector(".prod-input").value;
+    const sku    = tr.querySelector(".sku").value;
+    const dbp    = tr.querySelector(".dbp").value;
+    const cost   = tr.querySelector(".cost").value;
+    const adj    = tr.querySelector(".padjust").value;
+    const disc   = tr.querySelector(".disc").innerText;
+    const qty    = tr.querySelector(".qty").value;
+    const ts     = tr.querySelector(".ts").innerText;
+    const tc     = tr.querySelector(".tc").innerText;
+    const nc     = tr.querySelector(".nc").innerText;
+    const cref   = tr.querySelector(".costref").value;
+    const avg    = tr.querySelector(".avgprice").value;
+    rowsHtml += `<tr>
+      <td>${i+1}</td><td>${code}</td><td style="text-align:left">${prod}</td><td>${sku}</td>
+      <td>${dbp}</td><td>${cost}</td><td>${adj}</td><td>${disc}</td><td>${qty}</td>
+      <td>${ts}</td><td>${tc}</td><td>${nc}</td><td>${cref}</td><td>${avg}</td>
+    </tr>`;
+  });
+
+  const grandSales        = d.getElementById("grandTotalSales").innerText;
+  const grandCost         = d.getElementById("grandTotalCost").innerText;
+  const grandNC           = d.getElementById("grandAverageNC").innerText;
+  const accrualChecked    = d.getElementById("accrualCheckbox").checked;
+  const accrualVal        = d.getElementById("accrualValue").innerText;
+  const grandSalesAccrual = d.getElementById("grandTotalSalesAccrual").innerText;
+  const grandCostAccrual  = d.getElementById("grandTotalCostAccrual").innerText;
+  const grandNCAccrual    = d.getElementById("grandAverageNCAccrual").innerText;
+
+  return `
+  <div style="width:1300px;background:#fff;padding:20px 30px;box-sizing:border-box;border-top:8px solid #0054a6;font-family:'Inter',sans-serif;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;">
+      <div style="width:120px;"></div>
+      <div style="text-align:center;">
+        <h2 style="margin:0;color:#0054a6;font-size:22px;">FUCHS LUBRICANTS INDONESIA</h2>
+        <p style="margin:0;font-size:12px;font-weight:bold;">Price Support Memo (INDUSTRY DIVISION)</p>
+      </div>
+      <div><span style="display:inline-block;padding:8px 15px;border-radius:20px;background:${modeCls.includes('mode-new')?'#27ae60':'#2980b9'};color:#fff;font-size:11px;font-weight:bold;">${modeBadge}</span></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:15px;">
+      <div>
+        <div style="font-size:10px;font-weight:700;">Customer Name</div>
+        <div style="border:1px solid #ccc;padding:5px 8px;font-size:13px;font-weight:700;background:#f3f3f3;">${customerName}</div>
+        <div style="font-size:10px;font-weight:700;margin-top:6px;">Customer Code</div>
+        <div style="border:1px solid #ccc;padding:5px 8px;font-size:13px;font-weight:700;background:#f3f3f3;">${customerCode}</div>
+        <div style="font-size:10px;font-weight:700;margin-top:6px;">Nama Sales</div>
+        <div style="border:1px solid #ccc;padding:5px 8px;font-size:13px;font-weight:700;background:#f3f3f3;">${namaSales}</div>
+        <div style="font-size:10px;font-weight:700;margin-top:6px;">Email Approval</div>
+        <div style="border:1px solid #ccc;padding:5px 8px;font-size:13px;font-weight:700;background:#f3f3f3;">${emailApproval}</div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-weight:700;">No PSM</div>
+        <div style="border:1px solid #ccc;padding:5px 8px;font-size:13px;font-weight:700;background:#f3f3f3;">${noPsm}</div>
+        <div style="font-size:10px;font-weight:700;margin-top:6px;">Price Validation</div>
+        <div style="border:1px solid #ccc;padding:5px 8px;font-size:13px;font-weight:700;background:#f3f3f3;">${priceVal}</div>
+        <div style="font-size:10px;font-weight:700;margin-top:6px;">Alasan</div>
+        <div style="border:1px solid #ccc;padding:5px 8px;font-size:13px;font-weight:700;background:#f3f3f3;">${alasan}</div>
+      </div>
+    </div>
+
+    <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px;">
+      <thead>
+        <tr>
+          ${["No","Kode","Product","SKU","Price List","Cost","Nett Price","Disc","Qty","Total Sales","Total Cost","NC","Cost Ref","Avg Price"]
+            .map((h,i)=>{
+              const ws=["30px","90px","180px","55px","95px","95px","95px","42px","45px","110px","110px","58px","85px","95px"];
+              return `<th style="background:#0054a6;color:#fff;padding:6px 3px;font-size:9px;font-weight:700;text-align:center;border:1px solid #ccc;width:${ws[i]};word-break:break-word;">${h}</th>`;
+            }).join("")}
+        </tr>
+      </thead>
+      <tbody>
+        ${rowsHtml}
+      </tbody>
+      <tfoot>
+        <tr style="background:#eee;font-weight:bold;">
+          <td colspan="9" style="text-align:right;padding:5px;border:1px solid #ccc;font-size:10px;font-weight:700;">GRAND TOTAL</td>
+          <td style="text-align:center;padding:5px;border:1px solid #ccc;font-size:10px;font-weight:700;">${grandSales}</td>
+          <td style="text-align:center;padding:5px;border:1px solid #ccc;font-size:10px;font-weight:700;">${grandCost}</td>
+          <td style="text-align:center;padding:5px;border:1px solid #ccc;font-size:10px;font-weight:700;">${grandNC}</td>
+          <td colspan="2" style="border:1px solid #ccc;"></td>
+        </tr>
+        ${accrualChecked ? `<tr style="background:#fffde7;font-weight:bold;">
+          <td colspan="9" style="text-align:right;padding:5px;border:1px solid #ccc;font-size:10px;font-weight:700;color:#e67e22;">ACCRUAL BUDGET (3%)</td>
+          <td style="text-align:center;padding:5px;border:1px solid #ccc;font-size:10px;font-weight:700;color:#e67e22;">${accrualVal}</td>
+          <td style="border:1px solid #ccc;"></td>
+          <td style="border:1px solid #ccc;"></td>
+          <td colspan="2" style="border:1px solid #ccc;"></td>
+        </tr>` : ''}
+        <tr style="background:#e8f0fe;font-weight:bold;color:#0054a6;">
+          <td colspan="9" style="text-align:right;padding:5px;border:1px solid #ccc;font-size:10px;font-weight:700;">GRAND TOTAL - ACCRUAL</td>
+          <td style="text-align:center;padding:5px;border:1px solid #ccc;font-size:10px;font-weight:700;">${grandSalesAccrual}</td>
+          <td style="text-align:center;padding:5px;border:1px solid #ccc;font-size:10px;font-weight:700;">${grandCostAccrual}</td>
+          <td style="text-align:center;padding:5px;border:1px solid #ccc;font-size:10px;font-weight:700;">${grandNCAccrual}</td>
+          <td colspan="2" style="border:1px solid #ccc;"></td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:20px;">
+      ${["Proposed by","Manager N+1","Division Manager","Sales Director","Managing Director"].map((t,i)=>`
+        <div style="border:1px solid #ccc;padding:10px;text-align:center;min-height:80px;">
+          <span style="font-size:10px;font-weight:bold;">${t}</span>
+          ${i===0?`<div style="font-size:10px;color:#0054a6;font-weight:bold;margin-top:15px;">SUBMITTED by<br>${namaSales}</div>`:''}
+        </div>`).join("")}
+    </div>
+  </div>`;
+}
+
+function buildClonePage2() {
+  const d = document;
+  const distributor = d.getElementById("paDistributor").innerText;
+  const customer    = d.getElementById("paCustomer").value;
+  const location    = d.getElementById("paLocation").value;
+
+  savePAState();
+
+  let rowsHtml = "";
+  d.querySelectorAll("#paTable tbody tr").forEach((tr, i) => {
+    const prod    = tr.children[1].innerText;
+    const vol     = tr.children[2].innerText;
+    const list    = tr.children[3].innerText;
+    const special = tr.children[4].innerText;
+    
+    const stored  = paInputState[prod] || {};
+    const eu      = tr.querySelector(".pa-eu").value || stored.eu || "";
+    const afs     = tr.querySelector(".pa-afs").value || stored.afs || "";
+    const comp    = tr.querySelector(".pa-comp").value || stored.comp || "";
+    const compP   = tr.querySelector(".pa-compprice").value || stored.compPrice || "";
+    
+    const specNum   = fromIDR(special);
+    const euNum     = fromIDR(eu);
+    const afsNum    = fromIDR(afs);
+    const compPNum  = fromIDR(compP);
+    
+    let fm   = tr.querySelector(".pa-fm").innerText;
+    let nc   = tr.querySelector(".pa-nc").innerText;
+    let dm   = tr.querySelector(".pa-dm").innerText;
+    let dnc  = tr.querySelector(".pa-dnc").innerText;
+    let cmp  = tr.querySelector(".pa-cmp").innerText;
+    let cmpColor = tr.querySelector(".pa-cmp").style.color || "#000";
+    
+    if (euNum > 0 || afsNum > 0) {
+      const dmCalc = euNum - afsNum - specNum;
+      dm = toIDR(dmCalc);
+      const dncCalc = euNum ? (dmCalc/euNum)*100 : 0;
+      dnc = dncCalc.toFixed(2) + "%";
+    }
+    if (euNum > 0 && compPNum > 0) {
+      const cmpCalc = ((compPNum-euNum)/euNum)*100;
+      cmp = cmpCalc.toFixed(2) + "%";
+      cmpColor = cmpCalc < 0 ? "red" : (cmpCalc > 0 ? "blue" : "black");
+    }
+    
+    rowsHtml += `<tr>
+      <td style="text-align:center;">${i+1}</td>
+      <td style="text-align:left;">${prod}</td>
+      <td>${vol}</td><td>${list}</td><td>${special}</td><td>${eu}</td>
+      <td>${fm}</td><td>${nc}</td><td>${afs}</td><td>${dm}</td><td>${dnc}</td>
+      <td>${comp}</td><td>${compP}</td>
+      <td style="color:${cmpColor};">${cmp}</td>
+    </tr>`;
+  });
+
+  return `
+  <div style="width:1300px;background:#fff;padding:20px 30px;box-sizing:border-box;border-top:8px solid #0054a6;font-family:'Inter',sans-serif;">
+    <h3 style="text-align:center;color:#0054a6;margin-top:0;">PRICING ANALYSIS</h3>
+    <table style="width:50%;border:none;margin-bottom:15px;font-size:12px;">
+      <tr><td style="width:100px;font-weight:600;border:none;padding:4px;">Distributor</td><td style="border:none;padding:4px;font-weight:600;">: ${distributor}</td></tr>
+      <tr><td style="font-weight:600;border:none;padding:4px;">Customer</td><td style="border:none;padding:4px;border-bottom:1px solid #555;font-weight:bold;">: ${customer}</td></tr>
+      <tr><td style="font-weight:600;border:none;padding:4px;">Location</td><td style="border:none;padding:4px;border-bottom:1px solid #555;font-weight:bold;">: ${location}</td></tr>
+    </table>
+
+    <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px;">
+      <thead>
+        <tr>
+          ${["No","Product","Vol","List","Special","End User","Fuchs Margin","NC","After Sales","Dist Margin","Dist NC","Competitor","Comp Price","Compare"]
+            .map((h,i)=>{
+              const ws=["30px","180px","40px","100px","100px","100px","80px","58px","95px","80px","58px","90px","100px","65px"];
+              return `<th style="background:#0054a6;color:#fff;padding:6px 3px;font-size:9px;font-weight:700;text-align:center;border:1px solid #ccc;width:${ws[i]};word-break:break-word;">${h}</th>`;
+            }).join("")}
+        </tr>
+      </thead>
+      <tbody>
+        ${rowsHtml}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+async function submitAndSend() {
+  if (isSubmitting) return;
+  const btn = document.getElementById("btnSubmit");
+
+  try {
+    let emailVal  = document.getElementById("emailApproval").value.trim();
+    let salesVal  = document.getElementById("namaSales").value.trim();
+    let alasanVal = document.getElementById("alasan").value.trim();
+
+    if (!emailVal || !salesVal || !alasanVal) {
+      alert("⚠️ Mohon lengkapi Email Approval, Nama Sales, dan Alasan terlebih dahulu!"); return;
+    }
+
+    isSubmitting = true;
+    if (btn) { btn.innerText = "📸 Menyiapkan dokumen..."; btn.disabled = true; }
+    savePAState();
+
+    let rows = [];
+    document.querySelectorAll("#psmTable tbody tr").forEach(tr => {
+      let codeEl = tr.querySelector(".code");
+      if (codeEl && codeEl.value) {
+        rows.push({
+          code: codeEl.value, prod: tr.querySelector(".prod-input").value,
+          sku: tr.querySelector(".sku").value, dbp: tr.querySelector(".dbp").value,
+          cost: tr.querySelector(".cost").value, padjust: tr.querySelector(".padjust").value,
+          qty: tr.querySelector(".qty").value, ts: tr.querySelector(".ts").innerText,
+          tc: tr.querySelector(".tc").innerText, nc: tr.querySelector(".nc").innerText,
+          costref: tr.querySelector(".costref").value
+        });
+      }
+    });
+
+    if (btn) btn.innerText = "📸 Membuat clone halaman...";
+
+    const cloneWrap = document.createElement("div");
+    cloneWrap.style.cssText = "position:fixed;left:-9999px;top:0;z-index:-1;";
+    cloneWrap.innerHTML = buildClonePage1() + buildClonePage2();
+    document.body.appendChild(cloneWrap);
+
+    await document.fonts.ready;
+    await new Promise(r => setTimeout(r, 400));
+
+    const clonePage1 = cloneWrap.children[0];
+    const clonePage2 = cloneWrap.children[1];
+
+    if (btn) btn.innerText = "📸 Memotret Halaman 1...";
+    const canvas1 = await html2canvas(clonePage1, {
+      scale: 2, useCORS: true, allowTaint: true,
+      width: clonePage1.offsetWidth, height: clonePage1.offsetHeight,
+      windowWidth: 1400, scrollX: 0, scrollY: 0
+    });
+    const imgPage1 = canvas1.toDataURL("image/jpeg", 0.93).split(',')[1];
+
+    if (btn) btn.innerText = "📸 Memotret Halaman 2...";
+    const canvas2 = await html2canvas(clonePage2, {
+      scale: 2, useCORS: true, allowTaint: true,
+      width: clonePage2.offsetWidth, height: clonePage2.offsetHeight,
+      windowWidth: 1400, scrollX: 0, scrollY: 0
+    });
+    const imgPage2 = canvas2.toDataURL("image/jpeg", 0.93).split(',')[1];
+
+    document.body.removeChild(cloneWrap);
+
+    if (btn) btn.innerText = "🚀 Mengirim ke Atasan...";
+
+    const payload = {
+      action: "submitImages",
+      imagePage1: imgPage1, imagePage2: imgPage2,
+      email: emailVal, namaSales: salesVal,
+      customerName: document.getElementById("customerName").value,
+      customerCode: document.getElementById("customerCode").value,
+      noPsm: document.getElementById("noPsm").value,
+      priceValidation: document.getElementById("priceValidation").value,
+      alasan: alasanVal,
+      modeBadgeText: document.getElementById("modeBadge").innerText,
+      paCustomer: (document.getElementById("paCustomer") || {}).value || "",
+      paLocation: (document.getElementById("paLocation") || {}).value || "",
+      rows: rows, paInputState: paInputState,
+      accrualEnabled: document.getElementById("accrualCheckbox").checked
+    };
+
+    if (typeof google === 'undefined' || !google.script) {
+      fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) })
+      .then(r => r.json()).then(data => {
+        isSubmitting = false;
+        if (data.status === "SUCCESS") { alert("🔥 Berhasil! " + data.message); location.reload(); }
+        else { alert("❌ Gagal: " + data.message); if(btn){ btn.innerText="📧 Save + Kirim Gambar ke Atasan"; btn.disabled=false; } }
+      }).catch(e => {
+        isSubmitting = false; alert("❌ Gagal koneksi."); if(btn){ btn.innerText="📧 Save + Kirim Gambar ke Atasan"; btn.disabled=false; }
+      });
+    } else {
+      google.script.run
+        .withSuccessHandler(res => { isSubmitting = false; alert("🔥 Berhasil! " + res); location.reload(); })
+        .withFailureHandler(err => { isSubmitting = false; alert("❌ Gagal: " + err); if(btn){ btn.innerText="📧 Save + Kirim Gambar ke Atasan"; btn.disabled=false; } })
+        .processSubmission(payload);
+    }
+  } catch (err) {
+    isSubmitting = false;
+    alert("Error: " + err);
+    if(btn){ btn.innerText="📧 Save + Kirim Gambar ke Atasan"; btn.disabled=false; }
+  }
+}
+
+function exportPDFLocal() {
+  html2pdf().set({
+    margin: 0, filename: "PSM_Lokal_" + Date.now() + ".pdf",
+    html2canvas: { scale: 2 }, jsPDF: { unit:'mm', format:'a4', orientation:'landscape' },
+    pagebreak: { mode:['css','legacy'] }
+  }).from(document.getElementById("document-area")).save();
+}
+
+/* =========================================================================
+   TEST APPROVAL — AUTO FILL v16
+   ========================================================================= */
+const TEST_SALES_NAME = "TEST APPROVAL";
+const TEST_COMPETITORS = ["SHELL", "PERTAMINA", "TOTAL", "CASTROL", "MOBIL", "CALTEX", "SKF", "KLUBER"];
+const TEST_NEW_CUSTOMER_NAMES = [
+  "PT Karya Maju Sejahtera", "PT Sinar Abadi Perkasa", "PT Nusa Indah Mandiri",
+  "PT Bumi Raya Utama", "PT Cahaya Teknik Unggul", "PT Delta Sarana Prima",
+  "PT Fortuna Jaya Makmur", "PT Global Mitra Sukses", "PT Hasta Karya Gemilang",
+  "PT Indo Perkasa Utama", "PT Jaya Sentosa Abadi", "PT Karya Cipta Mandiri"
+];
+
+function rndInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function rndPick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+function randomNettPrice(cost, dbp) {
+  const minPrice = Math.max(1000000, Math.ceil(cost * 1.05));
+  const maxPrice = Math.min(100000000, Math.floor(dbp * 0.95));
+  if (minPrice >= maxPrice) return minPrice;
+  return rndInt(minPrice, maxPrice);
+}
+
+function waitFor(fn, timeout = 8000) {
+  return new Promise((resolve, reject) => {
+    const start = Date.now();
+    const check = () => {
+      const result = fn();
+      if (result) return resolve(result);
+      if (Date.now() - start > timeout) return reject(new Error("waitFor timeout"));
+      setTimeout(check, 150);
+    };
+    check();
+  });
+}
+
+function fireEvents(el) {
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
+function fillInput(el, value) {
+  el.value = value;
+  fireEvents(el);
+}
+
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+async function runTestAutoFill(mode) {
+  try {
+    await waitFor(() => masterProducts.length > 0 && masterReasons.length > 0);
+  } catch(e) {
+    console.warn("TEST APPROVAL: master data belum siap, lewati auto-fill.");
+    return;
+  }
+
+  await delay(300);
+  showTestBanner();
+
+  if (mode === "NEW") {
+    const custName = rndPick(TEST_NEW_CUSTOMER_NAMES);
+    fillInput(document.getElementById("customerName"), custName);
+    document.getElementById("paDistributor").innerText = custName;
+  } else {
+    if (masterCustomers.length > 0) {
+      const cust = rndPick(masterCustomers);
+      fillInput(document.getElementById("customerName"), cust.name);
+      await delay(200);
+      updateCustomer();
+    }
+  }
+
+  await delay(200);
+
+  const alasanSel = document.getElementById("alasan");
+  if (alasanSel.options.length > 1) {
+    const opts = Array.from(alasanSel.options).filter(o => o.value);
+    if (opts.length > 0) {
+      alasanSel.value = rndPick(opts).value;
+      fireEvents(alasanSel);
+    }
+  }
+
+  await delay(200);
+
+  const numRows = rndInt(1, 3);
+  const usedProducts = [];
+  const psmRows = document.querySelectorAll("#psmTable tbody tr");
+  const availableProducts = masterProducts.filter(p => p.name && p.dbp > 0 && p.cost > 0);
+
+  for (let i = 0; i < numRows; i++) {
+    if (i >= psmRows.length || availableProducts.length === 0) break;
+
+    const remaining = availableProducts.filter(p => !usedProducts.includes(p.name));
+    if (remaining.length === 0) break;
+    const prod = rndPick(remaining);
+    usedProducts.push(prod.name);
+
+    const row = psmRows[i];
+    const prodInput = row.querySelector(".prod-input");
+
+    fillInput(prodInput, prod.name);
+    await delay(250);
+    updateProduct(prodInput);
+    await delay(250);
+
+    const nettPrice = randomNettPrice(prod.cost, prod.dbp);
+    const padjustEl = row.querySelector(".padjust");
+    fillInput(padjustEl, nettPrice.toLocaleString('id-ID'));
+    formatInput(padjustEl);
+
+    const qty = rndInt(1, 30);
+    const qtyEl = row.querySelector(".qty");
+    fillInput(qtyEl, qty);
+
+    calc(padjustEl);
+    await delay(150);
+  }
+
+  await delay(400);
+  await delay(300);
+
+  const paRows = document.querySelectorAll("#paTable tbody tr");
+  paRows.forEach((row, idx) => {
+    const specialText = row.children[4] ? row.children[4].innerText : "0";
+    const specialNum = fromIDR(specialText);
+
+    const euMultiplier = 1 + (rndInt(5, 15) / 100);
+    const euPrice = Math.round(specialNum * euMultiplier);
+
+    const afterSales = rndInt(300000, 1500000);
+    const competitor = rndPick(TEST_COMPETITORS);
+
+    const compDiscount = rndInt(2, 10) / 100;
+    const compPrice = Math.round(specialNum * (1 - compDiscount));
+
+    const euEl = row.querySelector(".pa-eu");
+    const afsEl = row.querySelector(".pa-afs");
+    const compEl = row.querySelector(".pa-comp");
+    const compPEl = row.querySelector(".pa-compprice");
+
+    if (euEl) { fillInput(euEl, euPrice.toLocaleString('id-ID')); formatInput(euEl); }
+    if (afsEl) { fillInput(afsEl, afterSales.toLocaleString('id-ID')); formatInput(afsEl); }
+    if (compEl) { fillInput(compEl, competitor); savePAState(); }
+    if (compPEl) { fillInput(compPEl, compPrice.toLocaleString('id-ID')); formatInput(compPEl); }
+
+    if (euEl) calcPA(euEl);
+  });
+
+  const custName = document.getElementById("customerName").value;
+  const paCustomerEl = document.getElementById("paCustomer");
+  const paLocationEl = document.getElementById("paLocation");
+
+  const endUserNames = ["PT Konstruksi Nusantara", "CV Mesin Jaya", "UD Teknik Mandiri",
+    "PT Tambang Raya", "CV Baja Perkasa", "PT Industri Gemilang"];
+  if (paCustomerEl) fillInput(paCustomerEl, rndPick(endUserNames));
+
+  const cities = ["Jakarta", "Surabaya", "Bandung", "Medan", "Semarang",
+    "Makassar", "Balikpapan", "Palembang", "Batam", "Bekasi"];
+  if (paLocationEl) fillInput(paLocationEl, rndPick(cities));
+
+  savePAState();
+  updateTestBanner("✅ Auto-fill selesai! Silakan review sebelum submit.");
+}
+
+function showTestBanner() {
+  if (document.getElementById("testBanner")) return;
+  const banner = document.createElement("div");
+  banner.id = "testBanner";
+  banner.style.cssText = `
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 9999;
+    background: linear-gradient(90deg, #e67e22, #e74c3c);
+    color: #fff; text-align: center; padding: 10px 16px;
+    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2); letter-spacing: 0.5px;
+  `;
+  banner.innerHTML = `🧪 TEST MODE AKTIF — <span id="testBannerMsg">Sedang mengisi form secara otomatis...</span>`;
+  document.body.prepend(banner);
+  document.body.style.paddingTop = "42px";
+}
+
+function updateTestBanner(msg) {
+  const el = document.getElementById("testBannerMsg");
+  if (el) el.innerText = msg;
+}
+
+const _origStartNew = startNewCustomer;
+startNewCustomer = function() {
+  _origStartNew();
+  const salesName = document.getElementById("namaSales").value.trim().toUpperCase();
+  if (salesName === TEST_SALES_NAME) runTestAutoFill("NEW");
+};
+
+const _origStartExisting = startExistingCustomer;
+startExistingCustomer = function() {
+  _origStartExisting();
+  const salesName = document.getElementById("namaSales").value.trim().toUpperCase();
+  if (salesName === TEST_SALES_NAME) runTestAutoFill("EXISTING");
+};
+</script>
+
+</body>
+</html>
